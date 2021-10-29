@@ -21,7 +21,9 @@ A user should verify his/her location after signup. The verified user can freely
 
 ---
 
-Rev. 1.0 2021-10-16  -  initial versionRev. 1.1 2021-10-29  -  add ML feature description and update User Interface
+Rev. 1.0 2021-10-16  -  initial version
+
+Rev. 1.1 2021-10-29  -  add ML feature description and update User Interface
 
 # Customer
 
