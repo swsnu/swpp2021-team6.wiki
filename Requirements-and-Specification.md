@@ -1,7 +1,5 @@
 # Requirements and Specification
 
-생성일: October 12, 2021 10:23 PM
-
 ## WoonDongJang (운동장)
 
  Members
@@ -23,7 +21,7 @@ A user should verify his/her location after signup. The verified user can freely
 
 ---
 
-Rev. 1.0 2021-10-16  -  initial version
+Rev. 1.0 2021-10-16  -  initial versionRev. 1.1 2021-10-29  -  add ML feature description and update User Interface
 
 # Customer
 
@@ -302,6 +300,43 @@ User lands on the main page.
 
 1. Upon closing the modal, user is redirected to the "Main" page with the default recommended posts list shown.
 
+## 5.  If user wants to get recommended posts [Guest]
+
+---
+
+### Actors
+
+---
+
+User who wants to get recommended posts.
+
+### Precondition
+
+---
+
+The user has to be registered and be logged in.
+
+### Trigger
+
+---
+
+User click filter with recommendation on Main page
+
+### Scenario
+
+---
+
+### **Search: Success**
+
+1. User is on the "Main" page.
+2. User clicks on the "Recommendation For You" button.
+3. User should get proper recommended posts. ML algorithm uses user features to find similar users who are most similar to the user who sent the request.
+4. Posts where the similar user calculated above process is the host is shown in Main page.
+
+**Acceptance Tests:**
+
+1. Given user clicks on "Recommendation For You" button, they should get proper recommended posts.
+
 # The story of future iterations
 
 ---
@@ -313,60 +348,63 @@ User lands on the main page.
 # User Interface Requirements
 
 ---
-![IMG_0263B7E747D7-1](https://user-images.githubusercontent.com/55077010/139394652-8ab44127-5f91-47bc-8c06-10c37f3dea24.jpeg)
+
+<img width="691" alt="Screen Shot 2021-10-29 at 1 26 15 PM" src="https://user-images.githubusercontent.com/55077010/139395307-55ac7623-0197-4194-a33b-36b71122607a.png">
+
 
 ## 1. Intro Page
 
-- ID (input)
-- password (input)
-- login (button)
-- sign up (button)
-- service introduction (text)
+- LoginForm : form
+- LoginButton : button
+- SignUpButton : button
 
 ## 2. Sign Up Page
 
-- ID (input)
-- password (input)
-- confirm password (input)
-- OAuth sign up (button)
+- SignUpForm : form
+- SignUpButton : button
 
-## 3. Profile Setting Page
+## 3. On-boarding Page
 
-- Verify location (button)
-- Introduction (input)
-- Preferred Exercise (drop down)
-- Skill Level (drop down)
+- OnboardingForm : form
+- ConfirmButton : button
 
-## 4. Main Page
+## 4. User Profile Page
 
-- recommended posts (button)
-- posts filter (button)
-- new post (button)
+- introduction : text
+- PreferredExercises : text
+- Compliment-badges : image
+- EditButton : button
 
-## 5. Post Detail Page
+## 5. Main Page
 
-- exercises type (text)
-- title (text)
-- place (map API)
-- number of people (text)
-- appointment time (text)
-- description (text)
-- participate (button)
-- post comment (button)
-- comments (text)
-- recommended posts (button)
+- NewPostButton : button
+- MypageButton : button
+- FilterForm : form
+- PostInfos : Post Component
 
 ## 6. New Post Page
 
-- exercises type (select)
-- title (input)
-- place (map API)
-- min number of people (input)
-- max number of people (input)
-- appointment time (input)
-- description (textarea)
+- ExerciseType : selection
+- Title : input
+- AppointTime : form
+- NumberOfPeople : selection
+- SetPlace : button
+- Description : input
+- CreatePostButton : button
 
-## 7. My Page
+## 7. Post Detail Page
 
-- change personal info (button)
-- appointments (button)
+- ExerciseType : text
+- Title : text
+- AppointTime : text
+- NumberOfPeople : text
+- PlaceInfo : img
+- Description : text
+- ParticipateButton : button
+- CommentInput : input
+- Comments : Comments component
+- CommentCreateButton : button
+
+## 8. My Appointment Page
+
+- AppointmentInfo : text
