@@ -283,6 +283,7 @@ Left side is view part (frontend, detailed description is below) and right side 
 
 [Frontend Implementation plan](https://www.notion.so/27d7932bbd514bd8a8867a930e629d93)
 
+
 ## Backend
 
 ---
