@@ -3,7 +3,10 @@ WoonDongJang is a service that helps people find neighbors to exercise with near
 
 # Demo plan
 ## 1. New Post Page
-로그인 된 user가 host가 되어서 새로운 post를 생성하고자 할 때 잘 작동하는지 확인
+### TEST:
+1. Register new post with all required fields filled.
+2. Register new post with some required fields unfilled.
+
 ### TEST:
 1. create new post 버튼을 눌러서 New Post Page로 이동
 2. exercise type, title, appointment_time, capacity, place, description 정보를 입력
@@ -19,10 +22,11 @@ WoonDongJang is a service that helps people find neighbors to exercise with near
 
 ## 3. Profile Page
 본인의 profile page로 landing했을 때, 나의 위치, introduction, preferred exercise 등의 정보와 내가 잡은 appointment의 list들이 떠야 한다.
+Shows information about the user. If the user is viewing 
 1. 나의 profile page에 landing했을 때 회원가입했을 때 입력한 정보들이 잘 보이는지 확인.
 2. 다른 사람의 profile을 보고자 할 때는 My appointment관련된 정보를 제외하고 나머지 정보들만 보이는지 확인.
 
 ## 4. Main Page
-로그인 된 유저의 경우 post들이 최신순으로 보이는지 확인
-1. main page에 landing했을 때, post들이 보여지는 정보만 잘 보이는지 확인.
-2. logout button을 눌렀을 때 logout이 제대로 작동하는지 확인
+The page that is shown when logged in, to access other post detail pages.
+1. Check if posts are sorted in descending order of appointment time as default.
+2. Click a post to redirect to the post detail page.
