@@ -23,11 +23,13 @@ Shows all the details about the post and allows host user to approve or deny par
 
 ## 3. My Profile Page
 Shows information about the logged-in user, including profile settings and the participating posts.
+### TEST:
 1. Check if all the information is shown properly.
 2. Click the edit button to redirect to the Profile Edit page.
 3. Click one of the posts in the participation list to redirect to the corresponding Post Detail page.
 
 ## 4. Main Page
-The page that is shown when logged in, to access other post detail pages.
+The page that is first shown when logged in, to look for and to access other Post Detail pages.
+### TEST:
 1. Check if posts are sorted in descending order of appointment time as default.
 2. Click a post to redirect to the post detail page.
