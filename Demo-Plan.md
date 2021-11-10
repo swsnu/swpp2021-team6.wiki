@@ -17,9 +17,7 @@ Shows all the details about the post and allows host user to approve or deny par
 2. Write comment and click post button to create comment.
 3. For the author of the comment, click delete comment button to delete or click edit button to edit comment.
 4. For the host user, click edit post button to redirect to Post Edit page.
-5. For the host user, click on the participants list to see approved participants and pending participants.
-6. Click approve button to approve a participant's participation.
-7. For the guest user, click participate button to see an alert saying "communicate with the host user through the Kakaktalk open chat to get approval" with the open chat link.
+5. For the guest user, click participate button to see an alert saying "communicate with the host user through the Kakaktalk open chat to get approval" with the open chat link.
 
 ## 3. My Profile Page
 Shows information about the logged-in user, including profile settings and the participating posts.
