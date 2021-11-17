@@ -10,14 +10,18 @@ Team 6 - 박은만, 백승렬, 배주영, 이경원
 
 ---
 
-Rev. 1.0 2021-10-26 - Initial version
+<aside>
+
+📍 Rev. 1.0 2021-10-26 - Initial version <br>
+📍 Rev. 1.1 2021-11-11 - Minor Fix on ERD, REST API, Http Data Format, ML features
+
+</aside>
 
 # System Architecture
 
 ---
 
 ![SWPP-Team6-Page-1 drawio_(1)](https://user-images.githubusercontent.com/55077010/139797313-a59819b1-6b85-47ab-b9e8-05d1f079c030.png)
-
 
 # Design Detail
 
@@ -43,68 +47,415 @@ Rev. 1.0 2021-10-26 - Initial version
 
 ---
 
-[Link](https://dbdiagram.io/d/617c0fdcfa17df5ea6754287)
-<img width="950" alt="스크린샷 2021-11-02 오후 3 34 42" src="https://user-images.githubusercontent.com/55077010/139797635-bb5cf137-c9f0-497e-b6bb-f73a5242b453.png">
+[Link](https://dbdiagram.io/d/618158fed5d522682df55bfb)
+
+<img width="1199" alt="스크린샷_2021-11-11_오후_8 36 10" src="https://user-images.githubusercontent.com/55077010/142141145-864a6385-b7a1-47a3-a236-76ca82f61b3b.png">
+
 
 ## REST API
 
 ---
 
-![Untitled](https://user-images.githubusercontent.com/55077010/139797725-ca4def87-4555-44e5-a223-4d1b679a33dc.png)
+[REST API](https://www.notion.so/24af99e0039e4afa9473d83fce143128)
+<img width="702" alt="스크린샷 2021-11-17 오후 2 27 29" src="https://user-images.githubusercontent.com/55077010/142140297-7f3ad9ac-62a0-40e9-bab9-3936e18551c3.png">
 
-[Link](https://app.swaggerhub.com/apis-docs/woondongjang/woondongjang/1.0.0)
 
 ## Http Data Format
 
+- **POST /users/signup**
+    - request body
+    
+    ```json
+    {
+        "username": "username1",
+        "password": "password1",
+        "nickname": "닉네임1",
+        "latitude": 37.47880163846696,
+        "longitude": 126.94494429645442,
+        "gu": "구1",
+        "dong": "동1",
+        "gender": "MALE",
+        "introduction" : "안녕하세요",
+        "preferred_exercise" : [ {
+   			          "exercise_name" : "축구",										 
+                                  "skill_level" : "상"},
+                                 {									 
+                                  "exercise_name" : "농구",   												 
+                                  "skill_level" : "중"}
+    				]
+    }
+    ```
+    
+- **POST /users/signin**
+    - response body
+    
+    ```json
+    {
+      "user_id": 0
+      "nickname": "string"
+      "latitude": 0
+      "longitude": 0
+      "gu": "string"
+      "dong": "string"
+      "gender": "string"
+    }
+    ```
+    
+- **GET /users/<user_id>**
+    - participating post는 참가 중, 승인 대기 중, 거절됨 순으로
+    - hosting post는 모집 완료, 모집 중 순으로
+    - 각각 스테이터스 안에서는 meet_at이 가까운 순으로
+    
+    ```json
+    {
+      "user_id": 1,
+      "nickname": "농구가하고싶어요선생님",
+      "gu": "관악구",
+      "dong": "봉천동",
+      "gender": "남",
+      "introduction": "농구를 사랑하는 20대 후반 직장인입니다. 10대 때 한창 열심히 하다 최근에 다시 열정을 불태우고 있어요🔥",
+      "user_exercise": [
+        {
+          "exercise": "농구",
+          "skill_level": "고급"
+        },
+        {
+          "exercise": "축구",
+          "skill_level": "중급"
+        }
+      ],
+    	"participating_post": [
+    	  {
+    	    "post_id": 1,
+    	    "title": "포스트 테스트1",
+    	    "meet_at": "내일",
+    	    "place": "잠실종합운동장",
+    	    "status": "참가 중"
+    	  },
+    	  {
+    	    "post_id": 2,
+    	    "title": "포스트 테스트2",
+    	    "meet_at": "모레",
+    	    "place": "서울대학교 대운동장",
+    	    "status": "승인 대기 중"
+    	  },
+    	],
+    	"hosting_post": [
+    	  {
+    	    "post_id": 4,
+    	    "title": "포스트 테스트4",
+    	    "meet_at": "내일",
+    	    "place": "잠실종합운동장",
+    	    "status": "모집 완료"
+    	  },
+    	  {
+    	    "post_id": 5,
+    	    "title": "포스트 테스트5",
+    	    "meet_at": "모레",
+    	    "place": "서울대학교 대운동장",
+    	    "status": "모집 중"
+    	  },
+    	]
+    }
+    ```
+    
+
 ---
 
-<img width="719" alt="Screen_Shot_2021-10-30_at_5 51 47_PM" src="https://user-images.githubusercontent.com/55077010/139797780-42212b07-133b-41e1-8018-de6e8c65ccdf.png">
+- **GET /posts/**
+    - response body
+        
+        ```json
+        {
+            [
+                {
+        	    "post_id": 0,
+                    "host_id": 0,
+                    "exercise_name": "string",
+        	    "expected_level": "string",
+                    "title": "string",
+                    "description": "string",
+                    "meet_at": "datetime",
+                    "min_capacity": 0,
+        	    "max_capacity": 0,
+                    "member_count": 0,
+                    "place": {
+                        "name": "string",
+                        "latitude": 0,
+                        "longitude": 0,
+                        "gu": "string",
+                        "dong": "string",
+                        "address": "string",
+                        "telephone": 0
+                    },
+                    "kakaotalk_link": "string",
+                    "status": "string",
+                    "keywords" : ["string", "string", "string"]
+                }
+            ]
+        }
+        ```
+        
+- **POST /posts/**
+    - test_data
+        
+        ```json
+        [
+        	{
+        		"exercise_name" : "농구",
+        		"expected_level": "상",
+        		"title" : "고수들끼리 뜨겁게 땀 한 번 흘려보아요~",
+        		"description" : "농구한지 10년 정도 되었구요, 길거리 농구 많이 했습니다. 제가 새로운 사람들이랑 같이 땀흘리는거 좋아해서 같이 즐기실 고수님들 모집해봅니다. 제가 워낙 활발한 스타일이라 어색할 거 생각하지 마시고 편하게 참가 신청 해주세요!!!",
+        		"meet_at" : "2021-11-22 20:00",
+        		"min_capacity" : 3,
+        		"max_capacity" : 6,
+        		"place" : {
+        			    "name": "도림천", 
+        			    "latitude": 37.12345, 
+        			    "longitude": 127.12355,
+        			    "gu" : "관악구",
+        			    "dong" : "신림동",
+        			    "address" : "서울시 서초구 서초3동 남분순환로 323길", 
+        			    "telephone" : "02-525-0854"
+        							},
+        		"kakaotalk_link" : "test_kakaotalk_link_123412"
+        	},
+        	{
+        		"exercise_name" : "테니스",
+        		"expected_level": "중",
+        		"title" : "평일 저녁 복식 두 분 구합니다",
+        		"description" : "일단 저랑 다른 한 명은 복식 팀으로 채워져 있는 상태구요, 같이 치실 복식으로 치실 분 두 분 구합니다. 코트 예약이 편해서 일단 저희 대학 내 코트로 잡았는데 적당히 조정 가능해요! 가능하면 앞으로 두고두고 종종 같이 치실 수 있는 분이시면 좋을 것 같습니다 ㅎㅎ",
+        		"meet_at" : "2021-12-01 19:30",
+        		"min_capacity" : 2,
+        		"max_capacity" : 2,
+        		"place" : {
+        			    "name": "서울대학교 경영대학 테니스코트", 
+        			    "latitude": 37.12345, 
+        			    "longitude": 127.12355,
+        			    "gu" : "관악구",
+        			    "dong" : "신림동",
+        		            "address" : "서울시 관악구 신림동 산 50", 
+        			    "telephone" : "010-1231-1222"
+        							},
+        		"kakaotalk_link" : "test_kakaotalk_link_1513532"
+        	},
+        	{
+        		"exercise_name" : "축구",
+        		"expected_level": "상관 없음",
+        		"title" : "11대 11 게임에 인원 채워주실 분 구합니다",
+        		"description" : "일요일에 동호회에서 11대 11로 풀코트 게임을 하려고 하는데 인원이 조금 비어서 같이 하실 분 구해봅니다. 실력은 상관없구요, 다들 친절하니 편하게 오셔서 같이 즐기셨으면 좋겠습니다. 인연이 되면 앞으로도 같이 할 수 있게 되면 좋을 것 같아요 ㅎㅎㅎ",
+        		"meet_at" : "2021-12-21 10:00",
+        		"min_capacity" : 0,
+        		"max_capacity" : 0,
+        		"place" : {
+        	                    "name": "방배운동장", 
+        			    "latitude": 37.12345, 
+        			    "longitude": 127.12355,
+        			    "gu" : "서초구",
+        		            "dong" : "방배동",
+        			    "address" : "서울시 서초구 방배동 124", 
+        			    "telephone" : "010-2245-4453"
+        								},
+        		"kakaotalk_link" : "test_kakaotalk_link_43987314"
+        	},
+        	{
+        		"exercise_name" : "축구",
+        		"expected_level": "중",
+        		"title" : "이번 주말에 축구 한판 하실 분 구해요",
+        		"description" : "안녕하세요~ 이번 주말에 잠실에서 축구 함께 하실 분 구하고 있습니다! 저희가 다 활발한 편이어서 MBTI E에 해당하는 분들이 오시면 좋을 것 같아요! 뒷풀이도 예정하고 있으니 많은 참여 부탁드립니다!",
+        		"meet_at" : "2021-01-21 11:22",
+        		"min_capacity" : 0,
+        		"max_capacity" : 0,
+        		"place" : {
+        			    "name": "잠실종합운동장", 
+        		            "latitude": 37.12345, 
+        		            "longitude": 127.12355,
+        			    "gu" : "서초구",
+        			    "dong" : "서초동",
+        			    "address" : "서울시 서초구 서초3동 남부순환로 323길", 
+        			    "telephone" : "02-525-0854"
+        			    },
+        		"kakaotalk_link" : "test_kakaotalk_link"
+        	}
+        ]
+        ```
+        
+    - request body
+        
+        ```json
+        {
+        	"exercise_name" : "축구",
+        	"expected_level": "중",
+        	"title" : "이번 주말에 축구 한판 하실 분 구해요",
+        	"description" : "안녕하세요~ 이번 주말에 잠실에서 축구 함께 하실 분 구하고 있습니다! 저희가 다 활발한 편이어서 MBTI E에 해당하는 분들이 오시면 좋을 것 같아요! 뒷풀이도 예정하고 있으니 많은 참여 부탁드립니다!",
+        	"meet_at" : "2021-01-21 11:22",
+        	"min_capacity" : 0,
+        	"max_capacity" : 0,
+        	"place" : {
+        		    "name": "잠실종합운동장", 
+        		    "latitude": 37.12345, 
+        		    "longitude": 127.12355,
+        		    "gu" : "서초구",
+        		    "dong" : "서초동",
+        		    "address" : "서울시 서초구 서초3동 남부순환로 323길", 
+        		    "telephone" : "02-525-0854"
+        		  },
+        	"kakaotalk_link" : "test_kakaotalk_link"
+        }
+        ```
+        
+    - response body
+        
+        ```json
+        {
+            "post_id": 5,
+            "host_id": 1,
+            "exercise_name": "축구",
+        		"expected_level": "중",
+            "title": "이번 주말에 축구 한판 하실 분 구해요",
+            "description": "안녕하세요~ 이번 주말에 잠실에서 축구 함께 하실 분 구하고 있습니다! 저희가 다 활발한 편이어서 MBTI E에 해당하는 분들이 오시면 좋을 것 같아요! 뒷풀이도 예정하고 있으니 많은 참여 부탁드립니다!",
+            "meet_at": "2021-01-21 11:22:34",
+            "place": {
+                "latitude": 37.12345,
+                "longitude": 127.12355,
+                "gu": "서초구",
+                "dong": "서초동",
+                "name": "잠실종합운동장",
+                "address": "서울시 서초구 서초3동 남분순환로 323길",
+                "telephone": "02-525-0854"
+            },
+            "capacity": 0,
+            "member_count": 0,
+            "kakaotalk_link": "test_kakaotalk_link",
+            "status": "모집 중",
+            "keywords": [
+                "뒷풀이",
+                "이번 주말",
+                "MBTI E"
+            ]
+        }
+        ```
+        
 
+---
 
-<img width="719" alt="Screen_Shot_2021-10-30_at_5 51 57_PM" src="https://user-images.githubusercontent.com/55077010/139797833-8e5c7bb9-12ec-4af5-893d-f27dbe572550.png">
+- **GET /posts/<post_id>**
+    - response body
+        
+        ```json
+        {
+        	"post_id": 0,
+        	"host_id": 0,
+        	"exercise_name": "string",
+        	"title": "string",
+        	"description": "string",
+        	"meet_at": "datetime",
+        	"min_capacity": 0,
+        	"max_capacity": 0,
+        	"member_count": 0,
+        	"place": {
+        	    "name": "string",
+        	    "latitude": 0,
+        	    "longitude": 0,
+        	    "gu": "string",
+        	    "dong": "string",
+        	    "address": "string",
+        	    "telephone": 0
+        	},
+        	"kakaotalk_link": "string",
+        	"status": "string",
+        	"keywords" : ["string", "string", "string"]
+        }
+        
+        ```
+        
+- **PATCH /posts/<post_id>**
+    - request body
+        
+        ```json
+        {
+        	"title" : "string",
+        	"description" : "string"
+        }
+        ```
+        
+    - response body
+        
+        ```json
+        {
+        	"post_id" : 0,
+        	"host_id" : 0,
+        	"title" : "string",
+        	"description" : "string"
+        }
+        ```
+        
+- **DELETE /posts/<post_id>**
+    
+    
 
+---
 
-<img width="719" alt="Screen_Shot_2021-10-30_at_5 52 51_PM" src="https://user-images.githubusercontent.com/55077010/139797871-5b7c8ddf-1b7d-4d1a-a2d9-009a3c215b98.png">
+- **GET /posts/<post_id>/comment/**
+    - response body
+        
+        ```json
+        {
+        	"post_id" : 0,
+        	"content" : "string",
+        	"author_id" : 0
+        }
+        
+        ```
+        
+- **POST /posts/<post_id>/comment/**
+    - request body
+        
+        ```json
+        {
+        	"content" : "string"
+        }
+        
+        ```
+        
 
+---
 
-<img width="719" alt="Screen_Shot_2021-10-30_at_5 53 04_PM" src="https://user-images.githubusercontent.com/55077010/139797902-42c5a648-d895-42dc-81d4-3ac21edf8e11.png">
+- **GET /comments/<comment_id>**
+    - response body
+        
+        ```json
+        {
+        	"post_id" : 0,
+        	"content" : "string",
+        	"author_id" : 0
+        }
+        
+        ```
+        
+- **PATCH /comments/<comment_id>**
+    - request body
+        
+        ```json
+        {
+        	"content" : "string"
+        }
+        
+        ```
+        
+- **DELETE /comments/<comment_id>**
+    
+    그냥 delete
+    
 
-
-<img width="719" alt="Screen_Shot_2021-10-30_at_5 53 53_PM" src="https://user-images.githubusercontent.com/55077010/139797937-acfe4b38-6af7-4ea8-b08a-b79e84406a48.png">
-
-
-<img width="719" alt="Screen_Shot_2021-10-30_at_5 54 01_PM" src="https://user-images.githubusercontent.com/55077010/139797966-229f9bb7-12f6-46f5-bd46-b877d83f85bc.png">
-
-
-<img width="1434" alt="Screen_Shot_2021-10-30_at_5 52 16_PM" src="https://user-images.githubusercontent.com/55077010/139798002-e08b248d-5599-4dd5-9d44-a2a66560d633.png">
-
-
-<img width="1440" alt="Screen_Shot_2021-10-30_at_5 55 53_PM" src="https://user-images.githubusercontent.com/55077010/139798065-0115ee0a-4d06-44ff-abe9-2b09540fb4e8.png">
-
-
-<img width="1431" alt="Screen_Shot_2021-10-30_at_5 52 02_PM" src="https://user-images.githubusercontent.com/55077010/139798094-7cb29fa8-4892-4a75-90f2-9c3d34b5887a.png">
-
-
-<img width="1435" alt="Screen_Shot_2021-10-30_at_5 51 49_PM" src="https://user-images.githubusercontent.com/55077010/139798141-e71f60d1-50d8-4fd5-af0a-3a3cc535512c.png">
-
-
-<img width="1434" alt="Screen_Shot_2021-10-30_at_5 51 33_PM" src="https://user-images.githubusercontent.com/55077010/139798185-22b6cae4-1162-4273-a7bd-75f1c7d73f7f.png">
-
-
-<img width="1431" alt="Screen_Shot_2021-10-30_at_5 51 18_PM" src="https://user-images.githubusercontent.com/55077010/139798221-24654a58-31ea-4239-bb08-e2cfc7212567.png">
-
-
-<img width="1429" alt="Screen_Shot_2021-10-30_at_5 50 49_PM" src="https://user-images.githubusercontent.com/55077010/139798254-f26a29a3-f6b4-417d-8c27-618fd0d92733.png">
-
-
-<img width="1437" alt="Screen_Shot_2021-10-30_at_5 50 20_PM" src="https://user-images.githubusercontent.com/55077010/139798289-88e40320-257f-42fc-98de-c6b7ba2ed007.png">
-
+---
 
 ## Controller
 
 ---
 
-![SWPP-Team6-Page-4 drawio](https://user-images.githubusercontent.com/55077010/139798323-fb1a20ee-f009-486b-ba77-8faa927e5741.png)
+<img width="530" alt="스크린샷_2021-11-11_오후_10 14 46" src="https://user-images.githubusercontent.com/55077010/142141742-8d06e3dd-e434-4a13-9354-b321d508f2ae.png">
+
 
 Left side is view part (frontend, detailed description is below) and right side is model part (backend). Left-to-right represents http request from view, and right-to-left arrow represents http response with data.
 
@@ -112,8 +463,7 @@ Left side is view part (frontend, detailed description is below) and right side 
 
 ---
 
-![Frame_88](https://user-images.githubusercontent.com/55077010/139798370-fd42e7a5-0d2d-4c79-a439-9191db5b4335.png)
-
+![Frame_88](https://user-images.githubusercontent.com/55077010/142141772-9bde775c-ad31-4935-8393-9c107a549ba0.png)
 
 ### Functionality and requirements
 
@@ -159,7 +509,7 @@ Left side is view part (frontend, detailed description is below) and right side 
             - completion of recruiting to a post that he/she is participating
             - On clicking an alert, user moves to the corresponding Post Detail Page
 - **Post Create Page ('/posts')**
-    - Functionality
+    - Funtionality
         - Allows user to create his/her own recruiting post by setting the information required
     - Requirements
         - User selects exercise type, appointment time, the minimum and the maximum number of people to recruit, appointment location
@@ -215,7 +565,7 @@ Left side is view part (frontend, detailed description is below) and right side 
 
 ---
 
-![SWPP-Team6-Page-2 drawio_(11)](https://user-images.githubusercontent.com/55077010/139798416-b45986a2-4b21-4df4-a3a6-a9f08f628eb1.png)
+![SWPP-Team6-Page-2 drawio_(11)](https://user-images.githubusercontent.com/55077010/142141802-183ed592-8e3d-4706-89f1-d0174659ddfe.png)
 
 
 ## Frontend Algorithms
@@ -282,7 +632,6 @@ Left side is view part (frontend, detailed description is below) and right side 
 ---
 
 [Frontend Implementation plan](https://www.notion.so/27d7932bbd514bd8a8867a930e629d93)
-
 
 ## Backend
 
