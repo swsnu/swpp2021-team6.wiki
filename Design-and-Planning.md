@@ -627,17 +627,13 @@ Left side is view part (frontend, detailed description is below) and right side 
 
 ---
 
-## Frontend
+## Implementation plan
 
 ---
 
-[Frontend Implementation plan](https://www.notion.so/27d7932bbd514bd8a8867a930e629d93)
+[Implementation plan](https://www.notion.so/27d7932bbd514bd8a8867a930e629d93)
+<img width="632" alt="스크린샷 2021-11-17 오후 10 17 04" src="https://user-images.githubusercontent.com/55077010/142207895-3d3bfdbb-6176-4551-8cf6-fd945701fda8.png">
 
-## Backend
-
----
-
-[Backend Implementation plan](https://www.notion.so/699f460422534046b9abfc7e51eb50b0)
 
 # Testing Plan
 
