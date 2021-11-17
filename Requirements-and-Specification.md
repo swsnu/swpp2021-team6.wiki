@@ -21,9 +21,12 @@ A user should verify his/her location after signup. The verified user can freely
 
 ---
 
-Rev. 1.0 2021-10-16  -  initial version
-
+<aside>
+📍 Rev. 1.0 2021-10-16  -  initial version
 Rev. 1.1 2021-10-29  -  add ML feature description and update User Interface
+Rev. 1.2 2021-11-11  -  edit ML feature description and update User Interface & other minor fix in user profile and post detail page.
+
+</aside>
 
 # Customer
 
@@ -81,12 +84,12 @@ User finishes signing up and lands on the "Profile Setting" page.
 
 1. User lands on the "Profile Settings" page upon signing up.
 2. User clicks on the "Verify Location" button.
-3. The "My neighborhood" field is auto-filled in after verification.
+3. The "My Location" field such as gu, dong is auto-filled in after verification.
 4. User fills out the "Introduction" field.
-5. From the drop down menu, user selects "Location Preference" among 2 options of "I'd like to play nearby" and "I don't mind going a little further"
+5. From the drop down menu, user selects "gender" among 2 options of "MALE" and"FEMALE".
 6. User selects an exercise type from a drop down list of "Preferred Exercise".
-7. After adding an exercise, user selects his/her skill level in that exercise on a scale of 1 to 5(default = 3).
-8. User repeats steps 7 and 8 until satisfied.
+7. After adding an exercise, user selects his/her skill level in that exercise on a scale of 1 to 3.
+8. User repeats steps 6 and 7 with no limit on the number.
 9. User clicks the "Submit" button.
 10. On clicking "Submit", the user is redirected to the "Main" page.
 
@@ -133,35 +136,36 @@ User goes to the "New Post" page.
 1. Host user is on the "New Post" page.
 2. Host user selects an **exercise type.**
 3. Host user fills out the **title** of the post.
-4. Using the map API, host user sets up a **place** to meet.
-5. Host user sets the **minimum number** of people required for opening a Kakaotalk Open Chat for participants.
-6. Host user sets the **maximum number** of people that can join.
-7. Host user sets the **date and time** to meet.
-8. Host user sets the **deadline** for recruitment.
-9. Host user fills out an additional **description** for the post (optional).
+4. Host user fills out the **description** of the post.
+5. Using the map API, host user sets up a **place** to meet.
+6. Host user sets the **minimum number** of people required for opening a Kakaotalk Open Chat for participants.
+7. Host user sets the **maximum number** of people that can join.
+8. Host user sets the **date and time** to meet.
+9. Host user enters **the open chat kakaotalk link** they created for their appointments.
 10. On clicking "**Create**", host user moves to the "Post Detail" page that is created.
 
 **Exceptions:**
 
 1. Host user does not select any "exercise type".
 2. Host user does not fill out "title" field.
-3. Host user does not set a "place" to meet.
-4. Host user does not fill out "minimum number of people to be recruited" field.
-5. Host user does not fill out "maximum number of people to be recruited" field.
-6. Host user does not set the "date and time".
-7. Host user does not set the "deadline" field.
-8. Host user set the deadline which is earlier than current time or later than the appointment date and time.
+3. Host user fills out the description of the post.
+4. Host user does not set a "place" to meet.
+5. Host user does not fill out "minimum number of people to be recruited" field.
+6. Host user does not fill out "maximum number of people to be recruited" field.
+7. Host user does not set the "date and time".
+8. Host user does not set the "open chat kakaotalk link" field.
+9. If the entered open chat kakaotalk link is not a valid kakaotalk link.
 
 **Acceptance Tests:**
 
 1. Given the host user selects "basketball" as the exercise type.
 2. Given the host user fills out title field as "Looking for the people to play 3:3 basketball in Seocho Middle School"
-3. Given the host user sets the place as "Seocho Middle School" on the map, the selected location should be enlarged.
-4. Given the host user fills out 6(host included) as minimum number of people to be recruited.
-5. Given the host user fills out 10(host included) as maximum number of people to be recruited.
-6. Given the host user sets "Sunday October 17th 5pm - 7pm" as the appointment time.
-7. Given the host user sets "Saturday October 16th 9pm" as the recruitment deadline.
-8. Given the host user fills out additional description for their post as "I'm looking for people to play basketball with on the weekend~"
+3. Given the host user fills out additional description for their post as "I'm looking for people to play basketball with on the weekend~"
+4. Given the host user sets the place as "Seocho Middle School" on the map, the selected location should be enlarged.
+5. Given the host user fills out 6(host included) as minimum number of people to be recruited.
+6. Given the host user fills out 10(host included) as maximum number of people to be recruited.
+7. Given the host user sets "Sunday October 17th 5pm - 7pm" as the appointment time.
+8. Given the host user sets "open.kakaotalk.com" as the open chat kakaotalk link.
 9. On clicking "Create", host user moves to "Post Detail" page that is created.
 
 ### Create**: Failure**
@@ -169,14 +173,15 @@ User goes to the "New Post" page.
 1. Host user is on the "New Post" page.
 2. Host user selects an **exercises type.**
 3. Host user fills out the **title** of the post
-4. Using the map API, host user sets up a **place** to meet
-5. Host user sets the **minimum number** of people required for opening a Kakaotalk Open Chat for participants.
-6. Host user sets the **maximum number** of people that can join.
-7. Host user sets the **date and time** to meet.
-8. Host user sets the **deadline** for recruitment.
-9. Host user fills out an additional **description** for the post (optional).
-10. On clicking "**Create**" button.
-11. An alert message pops up informing the host user that there is a post with conflicting appointment time among the posts the host has created.
+4. Host user fills out an additional **description** for the post.
+5. Using the map API, host user sets up a **place** to meet
+6. Host user sets the **minimum number** of people required for opening a Kakaotalk Open Chat for participants.
+7. Host user sets the **maximum number** of people that can join.
+8. Host user sets the **date and time** to meet.
+9. Host user sets the **deadline** for recruitment.
+10. Host user enters **the open chat kakaotalk link** they created for their appointments.
+11. On clicking "**Create**" button.
+12. An alert message pops up informing the host user that there is a post with conflicting appointment time among the posts the host has created.
 
 **Exceptions:**
 
@@ -302,7 +307,7 @@ User lands on the main page.
 
 1. Upon closing the modal, user is redirected to the "Main" page with the default recommended posts list shown.
 
-## 5.  If user wants to get recommended posts [Guest]
+## 5. Users can see the features of the post at a glance with automatic tagging through ML feature [Host, Guest]
 
 ---
 
@@ -310,19 +315,19 @@ User lands on the main page.
 
 ---
 
-User who wants to get recommended posts.
+Users who want to see the features of the post at a glance
 
 ### Precondition
 
 ---
 
-The user has to be registered and be logged in.
+The user has to be registered and be logged in. And the user created the new post.
 
 ### Trigger
 
 ---
 
-User click filter with recommendation on Main page
+User click create button with post information on New Post page
 
 ### Scenario
 
@@ -330,14 +335,14 @@ User click filter with recommendation on Main page
 
 ### **Search: Success**
 
-1. User is on the "Main" page.
-2. User clicks on the "Recommendation For You" button.
-3. User should get proper recommended posts. ML algorithm uses user features to find similar users who are most similar to the user who sent the request.
-4. Posts where the similar user calculated above process is the host is shown in Main page.
+1. User is on the "New Post" page.
+2. User clicks on the "Create" button.
+3. As the user moves to the detail page of the post just made, 3 words corresponding to the keyword are automatically tagged based on the result of text mining the description.
+4. The automatically generated tags are visible on both the main page and the post detail page.
 
 **Acceptance Tests:**
 
-1. Given user clicks on "Recommendation For You" button, they should get proper recommended posts.
+1. Given user clicks on "Create" button, they should get proper tags for their post they just created.
 
 # The story of future iterations
 
@@ -352,7 +357,6 @@ User click filter with recommendation on Main page
 ---
 
 <img width="691" alt="Screen Shot 2021-10-29 at 1 26 15 PM" src="https://user-images.githubusercontent.com/55077010/139395307-55ac7623-0197-4194-a33b-36b71122607a.png">
-
 
 ## 1. Intro Page
 
