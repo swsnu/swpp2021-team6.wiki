@@ -632,7 +632,8 @@ Left side is view part (frontend, detailed description is below) and right side 
 ---
 
 [Implementation plan](https://www.notion.so/27d7932bbd514bd8a8867a930e629d93)
-<img width="632" alt="스크린샷 2021-11-17 오후 10 17 04" src="https://user-images.githubusercontent.com/55077010/142207895-3d3bfdbb-6176-4551-8cf6-fd945701fda8.png">
+<img width="517" alt="스크린샷 2021-11-27 오후 5 57 08" src="https://user-images.githubusercontent.com/55077010/143675022-ac159bcc-61ad-44e4-9c86-e1968f590118.png">
+
 
 
 # Testing Plan
